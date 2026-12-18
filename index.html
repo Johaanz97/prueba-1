@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a10">
+<title>David iOS | Shortcuts</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #090a10;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #8b80ff;
+}
+
+.header-tag {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.hero .label {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #17152b;
+    color: #a69bff;
+    border: 1px solid #5145a755;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    letter-spacing: -3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#8d80ff,#c6a4ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #92929e;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+}
+
+.search {
+    margin: 20px auto 35px;
+    max-width: 550px;
+}
+
+.search input {
+    width: 100%;
+    padding: 17px 20px;
+    background: #15151e;
+    border: 1px solid #292936;
+    border-radius: 14px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search input:focus {
+    border-color: #887cff;
+}
+
+.section-title {
+    font-size: 19px;
+    margin: 35px 0 18px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.category {
+    padding: 10px 17px;
+    border: 1px solid #292936;
+    background: #15151e;
+    border-radius: 30px;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.category.active,
+.category:hover {
+    background: #7466e8;
+    border-color: #7466e8;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.card {
+    background: linear-gradient(145deg,#191923,#111119);
+    border: 1px solid #292936;
+    border-radius: 19px;
+    padding: 23px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #7466e8;
+    box-shadow: 0 10px 35px #7466e81b;
+}
+
+.app-icon {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #29243e;
+    border-radius: 16px;
+    font-size: 28px;
+    margin-bottom: 19px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #888894;
+    font-size: 12px;
+    line-height: 1.6;
+    min-height: 38px;
+    margin-bottom: 20px;
+}
+
+.install {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #7568ed;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.install:hover {
+    background: #9287ff;
+}
+
+.install.disabled {
+    background: #292936;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.empty {
+    display: none;
+    color: #999;
+    text-align: center;
+    padding: 30px;
+}
+
+footer {
+    border-top: 1px solid #ffffff12;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 80px;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@media(max-width:750px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    header {
+        padding: 22px;
+    }
+
+    .header-tag {
+        font-size: 9px;
+    }
+}
+
+@media(max-width:450px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        column-gap: 15px;
+    }
+
+    .app-icon {
+        grid-row: span 2;
+    }
+
+    .card h3 {
+        align-self: end;
+    }
+
+    .card p {
+        min-height: auto;
+        margin-bottom: 12px;
+    }
+
+    .install {
+        grid-column: 1 / -1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DAVID<span>iOS.</span></div>
+    <div class="header-tag">IPHONE SHORTCUTS</div>
+</header>
+
+<section class="hero">
+    <div class="label">✦ APPLE SHORTCUTS</div>
+
+    <h1>Personaliza tu <span>iPhone.</span></h1>
+
+    <p>
+        Descubre nuevos accesos directos para tu iPhone.<br>
+        Instala tus favoritos con un solo toque.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="search">
+        <input
+            type="text"
+            id="search"
+            placeholder="⌕ Buscar un acceso directo..."
+        >
+    </div>
+
+    <h2 class="section-title">Explorar accesos directos</h2>
+
+    <div class="categories">
+        <button class="category active" data-category="Todos">Todos</button>
+        <button class="category" data-category="Utilidades">Utilidades</button>
+        <button class="category" data-category="Personalización">Personalización</button>
+        <button class="category" data-category="Sistema">Sistema</button>
+        <button class="category" data-category="Productividad">Productividad</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+        <!-- DNS CFDNS WSF TEAM -->
+        <article class="card" data-category="Sistema">
+
+            <div class="app-icon">🌐</div>
+
+            <h3>CFDNS Config Profile</h3>
+
+            <p>
+                Perfil DNS de WSF Team para configurar
+                tu dispositivo iPhone.
+            </p>
+
+            <a
+                class="install"
+                href="https://wsfteam.xyz/files/configurationprofiles/cfdns-cp56.mobileconfig"
+            >
+                INSTALAR DNS
+            </a>
+
+        </article>
+
+        <!-- BATERÍA PRO -->
+        <article class="card" data-category="Utilidades">
+
+            <div class="app-icon">🔋</div>
+
+            <h3>Batería Pro</h3>
+
+            <p>
+                Consulta información y estado de tu batería.
+            </p>
+
+            <a class="install disabled" href="#">
+                PRÓXIMAMENTE
+            </a>
+
+        </article>
+
+        <!-- PERSONALIZACIÓN -->
+        <article class="card" data-category="Personalización">
+
+            <div class="app-icon">🎨</div>
+
+            <h3>Personalizar iPhone</h3>
+
+            <p>
+                Personaliza diferentes aspectos de tu dispositivo.
+            </p>
+
+            <a class="install disabled" href="#">
+                PRÓXIMAMENTE
+            </a>
+
+        </article>
+
+        <!-- CONFIGURACIÓN -->
+        <article class="card" data-category="Sistema">
+
+            <div class="app-icon">⚙️</div>
+
+            <h3>Configuración rápida</h3>
+
+            <p>
+                Accede rápidamente a opciones de configuración.
+            </p>
+
+            <a class="install disabled" href="#">
+                PRÓXIMAMENTE
+            </a>
+
+        </article>
+
+        <!-- MI DISPOSITIVO -->
+        <article class="card" data-category="Productividad">
+
+            <div class="app-icon">📱</div>
+
+            <h3>Mi dispositivo</h3>
+
+            <p>
+                Información y herramientas de tu iPhone.
+            </p>
+
+            <a class="install disabled" href="#">
+                PRÓXIMAMENTE
+            </a>
+
+        </article>
+
+        <!-- CÁMARA -->
+        <article class="card" data-category="Utilidades">
+
+            <div class="app-icon">📷</div>
+
+            <h3>Herramientas de cámara</h3>
+
+            <p>
+                Accesos rápidos para funciones de fotografía.
+            </p>
+
+            <a class="install disabled" href="#">
+                PRÓXIMAMENTE
+            </a>
+
+        </article>
+
+        <!-- ARCHIVOS -->
+        <article class="card" data-category="Productividad">
+
+            <div class="app-icon">📂</div>
+
+            <h3>Archivos rápidos</h3>
+
+            <p>
+                Organiza y administra tus archivos fácilmente.
+            </p>
+
+            <a class="install disabled" href="#">
+                PRÓXIMAMENTE
+            </a>
+
+        </article>
+
+    </div>
+
+    <div class="empty" id="empty">
+        No se encontraron accesos directos.
+    </div>
+
+</main>
+
+<footer>
+
+    <div class="logo">DAVID<span>iOS.</span></div>
+
+    <p>Personaliza tu experiencia Apple.</p>
+
+    <p>© 2026 DAVID iOS · Todos los derechos reservados.</p>
+
+</footer>
+
+<script>
+
+const search = document.getElementById("search");
+const cards = [...document.querySelectorAll(".card")];
+const buttons = document.querySelectorAll(".category");
+const empty = document.getElementById("empty");
+
+let category = "Todos";
+
+function filterCards() {
+
+    const query = search.value.toLowerCase();
+    let visible = 0;
+
+    cards.forEach(card => {
+
+        const matchesText =
+            card.innerText.toLowerCase().includes(query);
+
+        const matchesCategory =
+            category === "Todos" ||
+            card.dataset.category === category;
+
+        const show = matchesText && matchesCategory;
+
+        card.style.display = show ? "" : "none";
+
+        if(show) visible++;
+
+    });
+
+    empty.style.display = visible ? "none" : "block";
+
+}
+
+search.addEventListener("input", filterCards);
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        buttons.forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+
+        category = button.dataset.category;
+
+        filterCards();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+
